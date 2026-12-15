@@ -27,7 +27,7 @@ h1{font-size:22px;margin:4px 0 12px}
 h1.cw{display:flex;align-items:center;gap:10px}h1 .thm{margin-left:auto;font-weight:400}
 h2{font-size:17px;margin:26px 0 8px;padding-bottom:4px;border-bottom:1px solid var(--bd)}
 h3{font-size:15px;margin:16px 0 6px}
-code{font-family:var(--font-mono,monospace);font-size:12.5px}
+code{font-family:var(--font-mono,monospace);font-size:12.5px;overflow-wrap:anywhere}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .target{outline:2px solid var(--acc);outline-offset:2px}
 .row,.card,.tbl tr,.alay{scroll-margin-top:calc(var(--top,44px) + 10px)}
@@ -545,7 +545,7 @@ function flowDl(D, f, cur) {
   const row = (k, v) => v ? `<dt>${k}</dt><dd>${v}</dd>` : "";
   const steps = (f.steps || []).map(stepOf);
   const ol = steps.length ? `<ol class="steps">${steps.map((s, i) => `<li data-d="${D.id}" data-f="${f.n}" data-i="${i + 1}" class="${cur === i + 1 ? "on" : ""}">${s.text}</li>`).join("")}</ol>` : "";
-  return `<dl class="fdl">${row("Starts when", f.start)}${row("Path", (f.path || []).map(p => `<span class="pp">${p}</span>`).join(`<span class="pa">→</span>`))}${row("Steps", ol)}${row("Ends with", f.end)}${row("If it fails", f.fail)}${row("Open", f.open)}${row("Decisions", decChips(f.decisions))}${row("Docs", docChips(flowKey(D, f)))}</dl>`;
+  return `<dl class="fdl">${row("Starts when", f.start)}${row("Path", (f.path || []).map(p => `<span class="pp">${p}</span>`).join(` <span class="pa">→</span> `))}${row("Steps", ol)}${row("Ends with", f.end)}${row("If it fails", f.fail)}${row("Open", f.open)}${row("Decisions", decChips(f.decisions))}${row("Docs", docChips(flowKey(D, f)))}</dl>`;
 }
 const FLOWHINT = `<h4>Pick a flow</h4><p>Pick a flow, or a numbered dot in the picture. Then step through it with ← and →. Esc clears.</p>`;
 const PARTHINT = `<h4>What is this box?</h4><p>Click any box in the picture to see what it is, why it exists and what it talks to.</p>`;
